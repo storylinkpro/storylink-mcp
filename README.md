@@ -194,6 +194,8 @@ Views on a post is its reach.
 
 **Write tools (Business write key only).** A write key also gets `upload_media`, `schedule_story`, `update_story`, `cancel_story`, `retry_story`, `schedule_post`, `update_post`, `cancel_post`, `retry_post`, `schedule_reel`, `update_reel`, `cancel_reel` and `retry_reel_fb_cross_post`. A read-only key does not have these tools. It cannot schedule, change or publish content.
 
+**Where it publishes.** `schedule_story` and `schedule_post` (and their `update_` tools) take an optional `targets` list. Leave it out to publish to Instagram, plus Facebook when a Facebook Page is linked. `["facebook_story"]` or `["facebook_post"]` publishes to Facebook only, and `["instagram_story"]` or `["instagram_post"]` to Instagram only. Facebook needs a linked Facebook Page. A Facebook-only post supports photos only. Reels always publish to Instagram.
+
 ### Plan limits
 
 A key shows the same history as the Storylink app for your plan:
