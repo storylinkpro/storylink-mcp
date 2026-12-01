@@ -212,7 +212,7 @@
     },
     {
       "name": "schedule_story",
-      "description": "Schedule an Instagram Story for later publishing. The connection_id must be a cnx_ id you own (use list_connections to discover them). scheduled_at must be ISO 8601 UTC and between 2 minutes and 90 days from now. slides is an array of 1–20 image or video slides, each with a blob_url from upload_media. Example: schedule_story({ connection_id: 'cnx_…', scheduled_at: '2026-06-01T10:00:00Z', slides: [{ media: { blob_url: 'https://…', type: 'image' } }] })",
+      "description": "Schedule an Instagram Story for later publishing. The connection_id must be a cnx_ id you own (use list_connections to discover them). scheduled_at must be ISO 8601 UTC and between 2 minutes and 90 days from now. slides is an array of 1–20 image or video slides, each with a blob_url from upload_media. Optional targets chooses where it publishes (omit for the default). Example: schedule_story({ connection_id: 'cnx_…', scheduled_at: '2026-06-01T10:00:00Z', slides: [{ media: { blob_url: 'https://…', type: 'image' } }] })",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -261,6 +261,17 @@
               ]
             },
             "description": "1 to 20 slides"
+          },
+          "targets": {
+            "description": "Where to publish. Omit for Instagram plus Facebook when a Page is linked. ['facebook_story'] publishes to Facebook only; needs a linked Facebook Page.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "instagram_story",
+                "facebook_story"
+              ]
+            }
           }
         },
         "required": [
@@ -276,7 +287,7 @@
     },
     {
       "name": "update_story",
-      "description": "Updates a scheduled Instagram Story. Only callable while status='scheduled' — returns 409 otherwise. Currently supports rescheduling (patch.scheduled_at). The new scheduled_at must be between 2 min and 90 days from now. Example: update_story({ story_id: 'sty_…', patch: { scheduled_at: '2026-06-02T12:00:00Z' } })",
+      "description": "Updates a scheduled Instagram Story. Only callable while status='scheduled' — returns 409 otherwise. Supports rescheduling (patch.scheduled_at) and changing where it publishes (patch.targets). The new scheduled_at must be between 2 min and 90 days from now. Example: update_story({ story_id: 'sty_…', patch: { scheduled_at: '2026-06-02T12:00:00Z' } })",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -293,6 +304,17 @@
                 "type": "string",
                 "format": "date-time",
                 "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "targets": {
+                "description": "Where to publish. Omit for Instagram plus Facebook when a Page is linked. ['facebook_story'] publishes to Facebook only; needs a linked Facebook Page.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "instagram_story",
+                    "facebook_story"
+                  ]
+                }
               }
             }
           }
@@ -470,7 +492,7 @@
     },
     {
       "name": "schedule_post",
-      "description": "Schedule an Instagram Feed Post for later publishing. Requires a cnx_ connection_id (use list_connections). scheduled_at must be ISO 8601 UTC between 2 min and 90 days from now. slides is 1–10 images or videos. Optional caption up to 2200 characters. Example: schedule_post({ connection_id: 'cnx_…', scheduled_at: '2026-06-01T10:00:00Z', caption: 'Hello!', slides: [{ media: { blob_url: 'https://…', type: 'image' } }] })",
+      "description": "Schedule an Instagram Feed Post for later publishing. Requires a cnx_ connection_id (use list_connections). scheduled_at must be ISO 8601 UTC between 2 min and 90 days from now. slides is 1–10 images or videos. Optional caption up to 2200 characters. Optional targets chooses where it publishes (omit for the default). Example: schedule_post({ connection_id: 'cnx_…', scheduled_at: '2026-06-01T10:00:00Z', caption: 'Hello!', slides: [{ media: { blob_url: 'https://…', type: 'image' } }] })",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -531,6 +553,17 @@
               ]
             },
             "description": "1 to 10 slides"
+          },
+          "targets": {
+            "description": "Where to publish. Omit for Instagram plus Facebook when a Page is linked. ['facebook_post'] publishes to Facebook only; needs a linked Facebook Page.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "instagram_post",
+                "facebook_post"
+              ]
+            }
           }
         },
         "required": [
@@ -546,7 +579,7 @@
     },
     {
       "name": "update_post",
-      "description": "Updates a scheduled Instagram Feed Post. Only callable while status='scheduled'. Supports rescheduling (patch.scheduled_at) and editing the caption (patch.caption). Example: update_post({ post_id: 'pst_…', patch: { scheduled_at: '2026-06-02T12:00:00Z', caption: 'Updated!' } })",
+      "description": "Updates a scheduled Instagram Feed Post. Only callable while status='scheduled'. Supports rescheduling (patch.scheduled_at), editing the caption (patch.caption) and changing where it publishes (patch.targets). Example: update_post({ post_id: 'pst_…', patch: { scheduled_at: '2026-06-02T12:00:00Z', caption: 'Updated!' } })",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -573,6 +606,17 @@
                     "type": "null"
                   }
                 ]
+              },
+              "targets": {
+                "description": "Where to publish. Omit for Instagram plus Facebook when a Page is linked. ['facebook_post'] publishes to Facebook only; needs a linked Facebook Page.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "instagram_post",
+                    "facebook_post"
+                  ]
+                }
               }
             }
           }
