@@ -82,7 +82,7 @@ Open **Settings → Developer → Edit Config** and add this to `claude_desktop_
 }
 ```
 
-Restart Claude Desktop after you change the file. If `STORYLINK_API_KEY` is not set, or it is not a valid key, the package stops with a message.
+Restart Claude Desktop after you change the file. If `STORYLINK_API_KEY` is not a valid key, the package stops with a message. If `STORYLINK_API_KEY` is not set, the package lists the tools but cannot run them: each tool call returns a message that tells you to set the key. Registries and inspectors use this mode to see the tools. The package does not contact Storylink in this mode.
 
 **Alternative: `mcp-remote`.** [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) works too:
 
