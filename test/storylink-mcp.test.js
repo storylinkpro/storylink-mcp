@@ -3,6 +3,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { webcrypto, randomUUID } from 'node:crypto';
 import * as z from 'zod/v4';
@@ -136,11 +137,12 @@ function collect(stream) {
   return () => Buffer.concat(chunks).toString('utf8');
 }
 
+// `key: null` starts the launcher with no STORYLINK_API_KEY at all.
 function connect(fake, key = KEY) {
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [LAUNCHER],
-    env: launcherEnv({ STORYLINK_API_KEY: key, STORYLINK_MCP_URL: fake.url }),
+    env: launcherEnv({ STORYLINK_API_KEY: key ?? undefined, STORYLINK_MCP_URL: fake.url }),
     stderr: 'pipe',
   });
   const stderr = collect(transport.stderr);
@@ -326,8 +328,6 @@ describe('shutdown', () => {
 describe('configuration check', () => {
   const body = KEY_BODY;
   const badKeys = [
-    ['a missing key', undefined, /STORYLINK_API_KEY is not set/],
-    ['an empty key', '', /STORYLINK_API_KEY is not set/],
     ['a key without the sl_live_ prefix', `sk_test_${body}`],
     ['a key with a line feed', `sl_live_${body.slice(0, 16)}\n${body.slice(16)}`],
     ['a key with a carriage return', `sl_live_${body.slice(0, 16)}\r${body.slice(16)}`],
@@ -398,6 +398,90 @@ describe('configuration check', () => {
       await client.close();
       await transport.close();
       fake.close();
+    }
+  });
+});
+
+describe('without a key (listing mode)', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../bin/catalog.json', import.meta.url), 'utf8'));
+
+  for (const [label, key] of [['a missing key', null], ['an empty key', ''], ['a blank key', '  ']]) {
+    test(`${label}: lists every tool and prompt from the catalog and never contacts the server`, async () => {
+      const fake = await startFakeServer();
+      const { client, transport, stderr } = connect(fake, key);
+      try {
+        await client.connect(transport);
+        assert.equal(client.getServerVersion().name, 'storylink');
+        assert.match(client.getInstructions(), /STORYLINK_API_KEY is not set/);
+        const { tools } = await client.listTools();
+        assert.equal(tools.length, 28);
+        assert.deepEqual(tools.map((t) => t.name), catalog.tools.map((t) => t.name));
+        for (const tool of tools) assert.ok(tool.description && tool.inputSchema, tool.name);
+        const { prompts } = await client.listPrompts();
+        assert.equal(prompts.length, catalog.prompts.length);
+        await client.ping();
+        assert.equal(fake.received.authorization.length, 0);
+        assert.match(stderr(), /Listing the tools only/);
+      } finally {
+        await client.close();
+        fake.close();
+      }
+    });
+  }
+
+  test('a tool call returns a tool error that says to set the key', async () => {
+    const fake = await startFakeServer();
+    const { client, transport } = connect(fake, null);
+    try {
+      await client.connect(transport);
+      const result = await client.callTool({ name: 'list_stories', arguments: {} });
+      assert.equal(result.isError, true);
+      assert.match(result.content[0].text, /STORYLINK_API_KEY is not set/);
+      await assert.rejects(client.getPrompt({ name: catalog.prompts[0].name, arguments: {} }), /STORYLINK_API_KEY is not set/);
+      assert.equal(fake.received.authorization.length, 0);
+    } finally {
+      await client.close();
+      fake.close();
+    }
+  });
+
+  test('exits 0 when the client closes stdin', async () => {
+    const { child, exited } = run({ STORYLINK_API_KEY: undefined });
+    child.stdin.end();
+    const result = await within(exited, 5000, { code: 'still running after 5s' });
+    assert.equal(result.code, 0);
+  });
+
+  test('the catalog lists unique tools, each with a description and an object input schema', () => {
+    const names = catalog.tools.map((t) => t.name);
+    assert.equal(new Set(names).size, names.length);
+    for (const tool of catalog.tools) {
+      assert.ok(tool.description.length > 20, tool.name);
+      assert.equal(tool.inputSchema.type, 'object', tool.name);
+    }
+  });
+});
+
+// Drift check against the real server. Runs only with a real key:
+//   STORYLINK_TEST_KEY=sl_live_… npm test
+// Use a Business write key, so the server lists all 28 tools.
+describe('catalog matches the live server', { skip: !process.env.STORYLINK_TEST_KEY }, () => {
+  test('the same tool and prompt names, in the same order', async () => {
+    const catalog = JSON.parse(readFileSync(new URL('../bin/catalog.json', import.meta.url), 'utf8'));
+    const transport = new StdioClientTransport({
+      command: process.execPath,
+      args: [LAUNCHER],
+      env: launcherEnv({ STORYLINK_API_KEY: process.env.STORYLINK_TEST_KEY, STORYLINK_MCP_URL: undefined }),
+    });
+    const client = new Client({ name: 'drift-check', version: '0.0.0' });
+    try {
+      await client.connect(transport);
+      const { tools } = await client.listTools();
+      const { prompts } = await client.listPrompts();
+      assert.deepEqual(tools.map((t) => t.name), catalog.tools.map((t) => t.name));
+      assert.deepEqual(prompts.map((p) => p.name), catalog.prompts.map((p) => p.name));
+    } finally {
+      await client.close();
     }
   });
 });

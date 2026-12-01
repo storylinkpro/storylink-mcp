@@ -7,7 +7,8 @@
 // the server's messages to stdout. It does not change the messages.
 //
 // Environment:
-//   STORYLINK_API_KEY  required, a Storylink API key (sl_live_…)
+//   STORYLINK_API_KEY  a Storylink API key (sl_live_…). Without it, the
+//                      launcher only lists the tools (see no-key.js).
 //   STORYLINK_MCP_URL  optional, another server URL (for testing)
 
 import process from 'node:process';
@@ -49,7 +50,12 @@ function log(message) {
 
 const rawKey = process.env.STORYLINK_API_KEY ?? '';
 if (!rawKey.trim()) {
-  fail('STORYLINK_API_KEY is not set. Create an API key on the Developers page in Storylink and set STORYLINK_API_KEY to it.');
+  // No key: list the tools from the bundled catalog (for registries and
+  // inspectors), never contact Storylink, and answer tool calls with an error.
+  const { runWithoutKey } = await import('./no-key.js');
+  await runWithoutKey(log);
+  // Stay here: the stdin handlers end the process.
+  await new Promise(() => {});
 }
 if (!KEY_PATTERN.test(rawKey.trim())) {
   // Never echo the value: it may be a real key with a typo.
