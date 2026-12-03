@@ -12,7 +12,24 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://storylink.pro/mcp"
+      "url": "https://storylink.pro/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your Storylink API key as a bearer token: \"Bearer sl_live_…\". Create the key on the Developers page in Storylink.",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {storylink_api_key}",
+          "variables": {
+            "storylink_api_key": {
+              "description": "Your Storylink API key (sl_live_…).",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "sl_live_…"
+            }
+          }
+        }
+      ]
     }
   ],
   "packages": [
