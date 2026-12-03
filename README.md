@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-141412)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-141412)](https://modelcontextprotocol.io)
 [![storylinkpro/storylink-mcp MCP server](https://glama.ai/mcp/servers/storylinkpro/storylink-mcp/badges/score.svg)](https://glama.ai/mcp/servers/storylinkpro/storylink-mcp)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Storylink-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20Developers%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D)
+[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Storylink-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20Developers%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D&quality=insiders)
 
 This is the MCP server for **[Storylink](https://storylink.pro)**. Storylink schedules and measures Instagram content (stories, feed posts and reels) for businesses and agencies.
 
@@ -101,6 +103,36 @@ Restart Claude Desktop after you change the file. If `STORYLINK_API_KEY` is not 
 ```
 
 Put the header in `env`, as above. Some clients (Claude Desktop on Windows, Cursor) do not keep the spaces inside `args`, so do not write `Authorization: Bearer …` in `args`.
+
+### VS Code
+
+Click **[Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20Developers%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D)** (or **[VS Code Insiders](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20Developers%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D&quality=insiders)**). VS Code shows the server, then asks for your Storylink API key when the server first starts. It stores the key as a secret, not in a file.
+
+To add it by hand, put this in `.vscode/mcp.json` in your project:
+
+```json
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "storylink_api_key",
+      "description": "Storylink API key (sl_live_…)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "storylink": {
+      "type": "http",
+      "url": "https://storylink.pro/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:storylink_api_key}"
+      }
+    }
+  }
+}
+```
+
+Then open Copilot Chat, switch to **Agent** mode and turn on the Storylink tools.
 
 ### Cursor
 
