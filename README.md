@@ -175,7 +175,7 @@ Use the URL `https://storylink.pro/mcp` with the Streamable HTTP transport. Send
 - `Authorization: Bearer sl_live_…`
 - `X-Storylink-Api-Key: sl_live_…`
 
-Use `X-Storylink-Api-Key` when a gateway (for example Smithery) keeps the `Authorization` header for itself. If both headers carry a Storylink key, Storylink uses the key in `Authorization`. If `Authorization` carries something else, such as the gateway's own bearer, Storylink uses the key in `X-Storylink-Api-Key`.
+Use `X-Storylink-Api-Key` when a gateway keeps the `Authorization` header for itself. If both headers carry a Storylink key, Storylink uses the key in `Authorization`. If `Authorization` carries something else, such as the gateway's own bearer, Storylink uses the key in `X-Storylink-Api-Key`.
 
 For a client that can start only a local (stdio) server, use `npx -y storylink-mcp`, as for Claude Desktop.
 
