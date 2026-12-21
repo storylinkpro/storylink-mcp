@@ -12,4 +12,5 @@
 # the X-Storylink-Api-Key header. If both headers carry a Storylink key,
 # Authorization is used; a gateway's own (non-key) bearer next to it is
 # ignored, so the key in X-Storylink-Api-Key is used.
-# "Sign in with Storylink" (OAuth) is not available yet.
+# Apps that support it (Claude, ChatGPT) can use "Sign in with Storylink"
+# (OAuth) instead of a key. That connection is read-only.

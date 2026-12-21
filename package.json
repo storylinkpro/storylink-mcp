@@ -1,8 +1,8 @@
 {
   "name": "storylink-mcp",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "mcpName": "io.github.storylinkpro/storylink-mcp",
-  "description": "Run the Storylink MCP server (Instagram stories, posts and reels insights) from stdio-only MCP clients such as Claude Desktop, with a Storylink API key.",
+  "description": "Schedule Instagram and Facebook Stories, posts and Reels from your AI agent, and read their views and reach. Storylink MCP server for Claude Desktop and other stdio clients.",
   "license": "MIT",
   "type": "module",
   "bin": {

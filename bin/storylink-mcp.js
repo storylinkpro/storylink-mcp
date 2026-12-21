@@ -59,7 +59,7 @@ if (!rawKey.trim()) {
 }
 if (!KEY_PATTERN.test(rawKey.trim())) {
   // Never echo the value: it may be a real key with a typo.
-  fail('STORYLINK_API_KEY is not a valid Storylink API key. A key is "sl_live_" and 32 more letters, digits, "-" or "_". Copy it again from the Developers page in Storylink.');
+  fail('STORYLINK_API_KEY is not a valid Storylink API key. A key is "sl_live_" and 32 more letters, digits, "-" or "_". Copy it again from the AI agents page in Storylink.');
 }
 apiKey = rawKey.trim();
 
