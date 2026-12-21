@@ -11,7 +11,7 @@ import { LATEST_PROTOCOL_VERSION, SUPPORTED_PROTOCOL_VERSIONS } from '@modelcont
 const catalog = JSON.parse(readFileSync(new URL('./catalog.json', import.meta.url), 'utf8'));
 
 export const NO_KEY_MESSAGE =
-  'STORYLINK_API_KEY is not set, so no tool can run. Create an API key on the Developers page in Storylink and set STORYLINK_API_KEY to it.';
+  'STORYLINK_API_KEY is not set, so no tool can run. Create an API key on the AI agents page in Storylink and set STORYLINK_API_KEY to it.';
 
 function answer(message) {
   switch (message.method) {

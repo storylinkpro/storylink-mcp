@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.storylinkpro/storylink-mcp",
   "title": "Storylink",
-  "description": "Ask about your Instagram stories, posts and reels in Storylink: views, reach and top content.",
+  "description": "Schedule Instagram and Facebook Stories from your AI agent, and read their views and reach.",
   "websiteUrl": "https://storylink.pro",
   "repository": {
     "url": "https://github.com/storylinkpro/storylink-mcp",
     "source": "github"
   },
-  "version": "1.0.3",
+  "version": "1.0.4",
   "remotes": [
     {
       "type": "streamable-http",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Your Storylink API key as a bearer token: \"Bearer sl_live_…\". Create the key on the Developers page in Storylink.",
+          "description": "Your Storylink API key as a bearer token: \"Bearer sl_live_…\". Create the key on the AI agents page in Storylink.",
           "isRequired": true,
           "isSecret": true,
           "value": "Bearer {storylink_api_key}",
@@ -37,7 +37,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "storylink-mcp",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
@@ -45,7 +45,7 @@
       "environmentVariables": [
         {
           "name": "STORYLINK_API_KEY",
-          "description": "Your Storylink API key (sl_live_…), from the Developers page in Storylink.",
+          "description": "Your Storylink API key (sl_live_…), from the AI agents page in Storylink.",
           "isRequired": true,
           "isSecret": true,
           "format": "string",
