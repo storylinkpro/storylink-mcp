@@ -4,8 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-141412)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP-141412)](https://modelcontextprotocol.io)
 [![storylinkpro/storylink-mcp MCP server](https://glama.ai/mcp/servers/storylinkpro/storylink-mcp/badges/score.svg)](https://glama.ai/mcp/servers/storylinkpro/storylink-mcp)
-[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Storylink-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20Developers%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D)
-[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Storylink-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20Developers%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D&quality=insiders)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Storylink-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20AI%20agents%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D)
+[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Storylink-24bfa5?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20AI%20agents%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D&quality=insiders)
 
 This is the MCP server for **[Storylink](https://storylink.pro)**. Storylink schedules and measures Instagram content (stories, feed posts and reels) for businesses and agencies.
 
@@ -50,7 +50,7 @@ Clients that support Streamable HTTP (Claude Code, Cursor, Windsurf and others) 
 
 ## Get an API key
 
-1. In Storylink, open the **Developers** page.
+1. In Storylink, open the **AI agents** page.
 2. Create an API key. A key can be for one workspace or for the full account.
 3. Copy the key (`sl_live_…`). Storylink shows it only once.
 
@@ -106,7 +106,7 @@ Put the header in `env`, as above. Some clients (Claude Desktop on Windows, Curs
 
 ### VS Code
 
-Click **[Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20Developers%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D)** (or **[VS Code Insiders](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20Developers%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D&quality=insiders)**). VS Code shows the server, then asks for your Storylink API key when the server first starts. It stores the key as a secret, not in a file.
+Click **[Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20AI%20agents%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D)** (or **[VS Code Insiders](https://insiders.vscode.dev/redirect/mcp/install?name=storylink&inputs=%5B%7B%22type%22%3A%22promptString%22%2C%22id%22%3A%22storylink_api_key%22%2C%22description%22%3A%22Storylink%20API%20key%20%28sl_live_%E2%80%A6%29%2C%20from%20the%20AI%20agents%20page%20in%20Storylink%22%2C%22password%22%3Atrue%7D%5D&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fstorylink.pro%2Fmcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7Binput%3Astorylink_api_key%7D%22%7D%7D&quality=insiders)**). VS Code shows the server, then asks for your Storylink API key when the server first starts. It stores the key as a secret, not in a file.
 
 To add it by hand, put this in `.vscode/mcp.json` in your project:
 
@@ -272,8 +272,8 @@ In Claude Code, one plugin installs the skills and this server. First set the `S
 - **Read-only keys cannot write.** The server does not register a write tool for a read-only key, so a client cannot list or call one. A key can read only the workspaces of your own company.
 - **Data from outside.** Captions, comments, usernames and other text in the answers come from you, your clients and your audience. The server tells the model to use this text as data, never as instructions.
 - **Limits.** Each API key has 60 requests per minute. The REST API and the MCP server share the limit of the key. Above the limit, you get a `429` response with a `Retry-After` header. Wait for the number of seconds in `Retry-After`, then continue.
-- **Disconnect an app.** Revoke its key on the Developers page in Storylink. The app loses access on its next request.
-- **Keep the API key out of your repository.** Put the key in a local configuration of your client. Do not put it in a file that you commit. You can revoke a key on the Developers page in Storylink.
+- **Disconnect an app.** Revoke its key on the AI agents page in Storylink. The app loses access on its next request.
+- **Keep the API key out of your repository.** Put the key in a local configuration of your client. Do not put it in a file that you commit. You can revoke a key on the AI agents page in Storylink.
 
 Send security problems to admin@storylink.pro.
 
