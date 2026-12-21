@@ -15,18 +15,18 @@ Connect Claude, Cursor or a different MCP client. Then ask about your Instagram 
 
 Storylink hosts the server at `https://storylink.pro/mcp`. The transport is Streamable HTTP. Most clients connect to the URL directly. Claude Desktop connects through the `storylink-mcp` package (`npx -y storylink-mcp`).
 
-You connect with a Storylink API key (`sl_live_…`). Every plan can create keys.
+You connect with a Storylink API key (`sl_live_…`). Every plan can create keys. claude.ai and ChatGPT connect without a key: you [sign in with Storylink](#claudeai-and-chatgpt-no-api-key).
 
 ## Plans
 
 | Plan | Tools | Create and schedule content | History you can read |
 |---|---|---|---|
 | Free | 15 read tools | No | The current month |
-| Pro | 15 read tools | No | Full history |
+| Pro | 15 read tools, or 28 with a write key | Only with a write key | Full history |
 | Business | 15 read tools, or 28 with a write key | Only with a write key | Full history |
 
 - Keys are read-only by default. A read-only key gets the 15 read tools.
-- On the Business plan, a key can create and schedule content only if you create it with **Allow creating and scheduling content**. This key is a write key. It gets 28 tools: the 15 read tools and 13 tools that schedule and change content.
+- On the Pro and Business plans, a key can create and schedule content only if you create it with **Allow creating and scheduling content**. This key is a write key. It gets 28 tools: the 15 read tools and 13 tools that schedule and change content.
 - You set the permission when you create the key. You cannot change it later. To change it, create a new key.
 - Business keys created before per-key permissions existed keep write access.
 
@@ -179,9 +179,11 @@ Use `X-Storylink-Api-Key` when a gateway (for example Smithery) keeps the `Autho
 
 For a client that can start only a local (stdio) server, use `npx -y storylink-mcp`, as for Claude Desktop.
 
-### claude.ai (web and mobile)
+### claude.ai and ChatGPT (no API key)
 
-The custom connectors on claude.ai cannot send an API key yet. "Sign in with Storylink" is not available yet. Use Claude Code, Claude Desktop or a different client for now.
+On claude.ai, open **Customize → Connectors → Add → Add custom connector**. Enter `https://storylink.pro/mcp`, click **Connect**, sign in to Storylink and click **Allow**. This connection is read-only and works on every plan. The [Claude guide](https://storylink.pro/en/guides/connect-claude-to-instagram-analytics#claude-web) shows each step.
+
+For ChatGPT, follow the [ChatGPT guide](https://storylink.pro/en/guides/connect-chatgpt-to-instagram-analytics).
 
 ### Errors
 
@@ -224,7 +226,7 @@ These rules apply to the read tools:
 
 Views on a post is its reach.
 
-**Write tools (Business write key only).** A write key also gets `upload_media`, `schedule_story`, `update_story`, `cancel_story`, `retry_story`, `schedule_post`, `update_post`, `cancel_post`, `retry_post`, `schedule_reel`, `update_reel`, `cancel_reel` and `retry_reel_fb_cross_post`. A read-only key does not have these tools. It cannot schedule, change or publish content.
+**Write tools (Pro or Business write key only).** A write key also gets `upload_media`, `schedule_story`, `update_story`, `cancel_story`, `retry_story`, `schedule_post`, `update_post`, `cancel_post`, `retry_post`, `schedule_reel`, `update_reel`, `cancel_reel` and `retry_reel_fb_cross_post`. A read-only key does not have these tools. It cannot schedule, change or publish content.
 
 **Where it publishes.** `schedule_story` and `schedule_post` (and their `update_` tools) take an optional `targets` list. Leave it out to publish to Instagram, plus Facebook when a Facebook Page is linked. `["facebook_story"]` or `["facebook_post"]` publishes to Facebook only, and `["instagram_story"]` or `["instagram_post"]` to Instagram only. Facebook needs a linked Facebook Page. A Facebook-only post supports photos only. Reels always publish to Instagram.
 
